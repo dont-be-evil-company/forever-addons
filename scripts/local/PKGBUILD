@@ -1,0 +1,37 @@
+# Maintainer: mistweaverco <oss@mistweaverco.com>
+pkgname=forever-addons-bin
+_pkgname=forever-addons
+pkgver=PLACEHOLDER_VERSION
+pkgrel=1
+pkgdesc="Desktop app for installing and updating World of Warcraft addons from CurseForge."
+arch=('x86_64')
+url="https://github.com/dont-be-evil-company/forever-addons"
+license=('MIT')
+provides=("$_pkgname")
+conflicts=("$_pkgname")
+options=('!strip')
+_deb="forever-addons.deb"
+source=("$_deb")
+noextract=("$_deb")
+sha256sums=(
+  'PLACEHOLDER_CHECKSUM'
+)
+
+package() {
+  local extract_dir="$srcdir/deb-extracted"
+
+  rm -rf "$extract_dir"
+  mkdir -p "$extract_dir"
+
+  cd "$extract_dir"
+  ar x "$srcdir/$_deb"
+
+  local data_archives=(data.tar.*)
+
+  if [[ ! -f "${data_archives[0]}" ]]; then
+    printf 'Could not find data.tar.* inside %s\n' "$_deb" >&2
+    return 1
+  fi
+
+  bsdtar -xpf "${data_archives[0]}" -C "$pkgdir"
+}

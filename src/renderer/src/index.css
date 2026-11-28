@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+
+@plugin 'daisyui' {
+  themes: forest --default;
+  logs: false;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4 {
+  @apply mt-4 mb-2 font-semibold;
+}
+
+.markdown-content h1 {
+  @apply text-xl;
+}
+
+.markdown-content h2 {
+  @apply text-lg;
+}
+
+.markdown-content ul {
+  @apply mb-2 list-disc pl-5;
+}
+
+.markdown-content ol {
+  @apply mb-2 list-decimal pl-5;
+}
+
+.markdown-content li {
+  @apply mb-1;
+}
+
+.markdown-content a {
+  @apply text-blue-400 hover:underline;
+}
+
+.markdown-content p {
+  @apply mb-2;
+}
+
+.markdown-content img {
+  @apply my-3 max-w-full rounded-box;
+}
+
+.markdown-content blockquote {
+  @apply mb-2 border-l-4 border-base-300 pl-4 italic opacity-80;
+}
+
+.markdown-content code {
+  @apply rounded bg-base-300 px-1;
+}
+
+.markdown-content pre {
+  @apply mb-4 overflow-x-auto rounded-box bg-base-300 p-4;
+}
+
+.markdown-content hr {
+  @apply my-4 border-base-300;
+}
+
+.label.icon {
+  @apply flex items-center gap-2;
+}
+
+.label.icon svg {
+  @apply size-6;
+}

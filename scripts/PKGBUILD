@@ -1,0 +1,29 @@
+# Maintainer: The Don't Be Evil Company <oss@the-dont-be-evil-company.com>
+
+# The application is called "forever-addons".
+pkgname=forever-addons-bin
+_pkgname=forever-addons
+pkgver=0.0.0 # CI will take care
+pkgrel=1
+pkgdesc="Desktop app for installing and updating World of Warcraft addons from CurseForge."
+arch=('x86_64')
+url="https://github.com/dont-be-evil-company/forever-addons"
+license=('MIT')
+depends=('nss' 'at-spi2-core' 'libxss' 'gtk3' 'alsa-lib' 'libxtst')
+provides=("$_pkgname")
+conflicts=("$_pkgname")
+source=("https://github.com/dont-be-evil-company/forever-addons/releases/download/v${pkgver}/forever-addons_amd64.deb")
+sha256sums=('PASTE_LATEST_DEB_HASH_HERE')
+
+package() {
+  if [ -f "data.tar.xz" ]; then
+    bsdtar -xf "data.tar.xz" -C "${pkgdir}"
+  else
+    bsdtar -xf "data.tar.gz" -C "${pkgdir}"
+  fi
+  mkdir -p "${pkgdir}/usr/bin"
+  ln -sf "/opt/forever-addons/forever-addons" "${pkgdir}/usr/bin/forever-addons"
+  if [ -f "${pkgdir}/opt/forever-addons/chrome-sandbox" ]; then
+    chmod 4755 "${pkgdir}/opt/forever-addons/chrome-sandbox"
+  fi
+}
