@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "esModuleInterop": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "noImplicitAny": true,
+    "outDir": "out",
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "sourceMap": true,
+    "target": "ESNext",
+    "types": ["@electron-toolkit/preload", "vite/client", "./src/global.d.ts"],
+    "paths": {
+      "*": ["./src/*"],
+      "@components/*": ["./src/components/*"],
+      "$lib/*": ["./src/renderer/src/lib/shacn/*"],
+      "@ui/*": ["./src/renderer/src/lib/shacn/components/ui/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.svelte"]
+}
